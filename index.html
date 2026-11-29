@@ -20,14 +20,18 @@
 
   <script src="ascii.js"></script>
   <script src="salt.js"></script>
+  <script src="reverse_string.js"></script>
+  <script src="switch_places.js"></script>
 
   <script>
     document.getElementById('passwordform').addEventListener('submit', function (event) {
       event.preventDefault();
-      const losenord = document.getElementById('password').value;
-      const asciiResult = ascii(losenord);
-      const saltatResult = salt(asciiResult);
-      document.getElementById('result').textContent = saltatResult;
+      const text = event.currentTarget.elements.password.value;
+      let result = ascii(text);
+      result = salt(result);
+      result = reverseString(result);
+      result = switchPlaces(result);
+      document.getElementById('result').textContent = result;
     });
   </script>
 </body>
