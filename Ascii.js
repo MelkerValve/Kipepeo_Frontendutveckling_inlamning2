@@ -1,16 +1,23 @@
-function ascii(/* text */) {
-  var text = document.passwordform.password.value;
-  const slumpTal = Math.floor(Math.random() * 94) + 32;
+function ascii(text) {
+  const teckenLista = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖabcdefghijklmnopqrstuvwxyzåäö0123456789 !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+  const antalTecken = teckenLista.length;
+  const slumpTal = Math.floor(Math.random() * (antalTecken - 1)) + 1;
 
   const shifted = text
     .split('')
     .map(tecken => {
-      const nyKod = 32 + ((tecken.charCodeAt(0) - 32 + slumpTal) % 95);
-      return String.fromCharCode(nyKod);
+      const index = teckenLista.indexOf(tecken);
+
+      if (index !== -1) {
+        const nyttIndex = (index + slumpIndex) % antalTecken;
+        return teckenLista[nyttIndex];
+      }
+
+      return tecken;
     })
     .join('');
 
-  const result = String.fromCharCode(slumpTal) + shifted;
+  const result = teckenLista[slumpTal] + shifted;
 
   return result;
 }

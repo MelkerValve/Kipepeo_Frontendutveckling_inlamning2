@@ -1,5 +1,5 @@
-function reverseString(string){
-	array = string.split("");
+function reverseString(string) {
+	const array = string.split("");
 	array.reverse();
 	string = array.join("");
 	return string;
