@@ -9,7 +9,7 @@ function ascii(text) {
       const index = teckenLista.indexOf(tecken);
 
       if (index !== -1) {
-        const nyttIndex = (index + slumpIndex) % antalTecken;
+        const nyttIndex = (index + slumpTal) % antalTecken;
         return teckenLista[nyttIndex];
       }
 
@@ -18,6 +18,6 @@ function ascii(text) {
     .join('');
 
   const result = teckenLista[slumpTal] + shifted;
-
+  alert(slumpTal)
   return result;
 }
