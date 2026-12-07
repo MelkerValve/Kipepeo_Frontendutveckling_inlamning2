@@ -3,21 +3,21 @@ function switchPlaces(message) {
 	const firstlayerswitched = [];
 	const secondlayerswitched = [];
 
-	// Take out amount getting scrambled and rest
+	// EXtrahera mängd
 	const numberofrepetitions = Math.floor(messageArray.length / 4);
 	const rest = messageArray.slice(numberofrepetitions * 4);
 
-	// Switch place in pairs
+	// Byt plats i par
 	for (let i = 0; i < numberofrepetitions * 4; i += 2) {
 		firstlayerswitched[i / 2] = messageArray[i + 1] + messageArray[i];
 	}
 
-	// Switch place of pairs in pair
+	// Byt plats av par i par
 	for (let i = 0; i < numberofrepetitions * 2; i += 2) {
 		secondlayerswitched[i / 2] = firstlayerswitched[i + 1] + firstlayerswitched[i];
 	}
 
-	// join and return
+	// Return
 	secondlayerswitched.push(rest.join(""));
 	return secondlayerswitched.join("");
 
