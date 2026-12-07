@@ -5,8 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kryptering</title>
-  <!-- Ladda filerna i rätt ordning -->
-
 </head>
 
 <body>
@@ -18,19 +16,27 @@
 
   <p>Resultat: <strong id="result"></strong></p>
 
+  <!-- Ladda krypteringsfunktionerna i rätt ordning -->
   <script src="ascii.js"></script>
   <script src="salt.js"></script>
   <script src="reverse_string.js"></script>
   <script src="switch_places.js"></script>
 
   <script>
+    // Kolla formuläret och förhindra att sidan laddas om 
     document.getElementById('passwordform').addEventListener('submit', function (event) {
       event.preventDefault();
+
+      // Läsa lösenordet 
       const text = event.currentTarget.elements.password.value;
+
+      // Kör krypteringsstegen i ordning 
       let result = ascii(text);
       result = salt(result);
       result = reverseString(result);
       result = switchPlaces(result);
+
+      // Visa det slutligt krypterade lösenordet
       document.getElementById('result').textContent = result;
     });
   </script>
