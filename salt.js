@@ -9,5 +9,5 @@ function salt(text) {
   }
 
   // Lägg saltet först
-  return slumpSalt + text;
+  return reverseString(slumpSalt + text);
 }

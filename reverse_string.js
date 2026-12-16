@@ -5,5 +5,5 @@ function reverseString(string) {
 
 	// Sätt ihop tecknen igen
 	string = array.join("");
-	return string;
+	return switchPlaces(string);
 }

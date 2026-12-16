@@ -23,6 +23,5 @@ function ascii(text) {
 
   // Lägg till förskjutningen i början
   const result = teckenLista[slumpTal] + shifted;
-  alert(slumpTal)
-  return result;
+  return salt(result);
 }

@@ -23,20 +23,17 @@
   <script src="switch_places.js"></script>
 
   <script>
-    // Kolla formuläret och förhindra att sidan laddas om 
+    // Förhindra att sidan laddas om 
     document.getElementById('passwordform').addEventListener('submit', function (event) {
       event.preventDefault();
 
       // Läsa lösenordet 
       const text = event.currentTarget.elements.password.value;
 
-      // Kör krypteringsstegen i ordning 
-      let result = ascii(text);
-      result = salt(result);
-      result = reverseString(result);
-      result = switchPlaces(result);
+      // ascii anropar nästa steg i kedjan
+      const result = ascii(text);
 
-      // Visa det slutligt krypterade lösenordet
+      // Visa detkrypterade lösenordet
       document.getElementById('result').textContent = result;
     });
   </script>
